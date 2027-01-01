@@ -1,3 +1,669 @@
-www.peer2peer.ca
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer2Peer Indigenous Society | Victoria, BC</title>
+    
+    <!-- Meta Descriptions & SEO -->
+    <meta name="description" content="Peer2Peer Indigenous Society is a Métis-led, peer-run organization in Victoria, BC providing mobile outreach, overdose aftercare, wound care, and cultural healing connections." />
+    <meta name="keywords" content="Peer2Peer Indigenous Society, Métis, Indigenous peer support, Victoria BC, mobile outreach, overdose aftercare, harm reduction, relocation support" />
+    <meta name="author" content="Peer2Peer Indigenous Society" />
+    <meta name="robots" content="index, follow" />
 
-transferring hosting to github pages. please stand by
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="hero.png">
+    <link rel="apple-touch-icon" href="hero2.png">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Peer2Peer Indigenous Society | Victoria, BC" />
+    <meta property="og:description" content="Métis-led, peer-run outreach and support in Victoria, BC. Dignity. Respect. Choice. All My Relations 🪶" />
+    <meta property="og:image" content="hero2.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:locale" content="en_CA" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Peer2Peer Indigenous Society | Victoria, BC" />
+    <meta name="twitter:description" content="Métis-led, peer-run outreach and support in Victoria, BC. Dignity. Respect. Choice." />
+    <meta name="twitter:image" content="hero2.png" />
+
+    <style>
+        /* --- RESET & COLOR PALETTE --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-color: #12100e;
+            --card-bg: #1c1917;
+            --card-hover-bg: #24201e;
+            --border-color: #3b352b;
+            --accent-teal: #4a8e89;
+            --accent-gold: #e5b07b;
+            --accent-red: #d96b5d;
+            --text-bright: #ffffff;
+            --text-light: #fefae0;
+            --text-muted: #d1c7b7;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: var(--font-main);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--accent-gold);
+            text-decoration: underline;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--text-bright);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background-color: rgba(18, 16, 14, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-bright);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            z-index: 102;
+        }
+
+        .brand span {
+            color: var(--accent-gold);
+        }
+
+        /* Desktop Nav */
+        nav.desktop-nav {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        nav.desktop-nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            transition: color 0.2s ease;
+        }
+
+        nav.desktop-nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- HAMBURGER BUTTON & MOBILE OVERLAY --- */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 102;
+            padding: 8px;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 36px;
+            height: 36px;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-gold);
+            border-radius: 2px;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+            transform-origin: center;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* Mobile Overlay Menu */
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(18, 16, 14, 0.98);
+            backdrop-filter: blur(12px);
+            z-index: 101;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            padding: 2rem;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.75rem;
+            list-style: none;
+            width: 100%;
+            text-align: center;
+        }
+
+        .mobile-nav-links li {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-bright);
+            transition: color 0.2s ease;
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Pop-in Staggered Animation Timing for Each Item */
+        .mobile-overlay.active .mobile-nav-links li:nth-child(1) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.1s;
+        }
+        .mobile-overlay.active .mobile-nav-links li:nth-child(2) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.2s;
+        }
+        .mobile-overlay.active .mobile-nav-links li:nth-child(3) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.3s;
+        }
+        .mobile-overlay.active .mobile-nav-links li:nth-child(4) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.4s;
+        }
+        .mobile-overlay.active .mobile-nav-links li:nth-child(5) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.5s;
+        }
+
+        /* --- FULL SCREEN HERO IMAGE (RESPONSIVE BG SWAP) --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 100vh;
+            background-image: url('hero2.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        /* --- CONTAINER & SECTIONS --- */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 5rem 0 4rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            border-bottom: 3px solid var(--accent-teal);
+            display: inline-block;
+            padding-bottom: 0.35rem;
+            letter-spacing: 0.02em;
+            font-weight: 700;
+        }
+
+        /* --- GRID LAYOUTS --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        /* --- CARDS & HIGH-CONTRAST TYPOGRAPHY --- */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            color: var(--text-light);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .card:hover {
+            background-color: var(--card-hover-bg);
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            line-height: 1.65;
+            font-weight: 400;
+        }
+
+        /* --- CALLOUT BANNER --- */
+        .banner {
+            background-color: var(--card-bg);
+            border-left: 5px solid var(--accent-gold);
+            padding: 1.5rem 1.75rem;
+            margin-top: 2.5rem;
+            border-radius: 0 10px 10px 0;
+            font-weight: 700;
+            color: var(--accent-gold);
+            font-size: 1.25rem;
+            box-shadow: 0 8px 20px -4px rgba(0,0,0,0.4);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* --- CONTACT LIST --- */
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-list strong {
+            display: block;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .contact-list span, .contact-list p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 3.5rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            background-color: #12100e;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline {
+            color: var(--accent-gold);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            font-size: 1.1rem;
+        }
+
+        .footer-relations {
+            color: var(--accent-gold);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 0.75rem;
+        }
+
+        /* --- RESPONSIVE MOBILE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 0 1rem;
+            }
+            nav.desktop-nav {
+                display: none;
+            }
+            .mobile-toggle {
+                display: flex;
+            }
+            .hero-section {
+                height: 100vh;
+                min-height: 100vh;
+                background-image: url('herom.png'); /* Mobile hero background */
+            }
+            section {
+                padding: 3.5rem 0 2.5rem;
+            }
+            .section-header h2 {
+                font-size: 2.1rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .card h3 {
+                font-size: 1.4rem;
+            }
+            .card p {
+                font-size: 1.1rem;
+                line-height: 1.6;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <a href="#top" class="brand">Peer2Peer <span>Indigenous Society</span></a>
+        
+        <!-- Desktop Nav -->
+        <nav class="desktop-nav">
+            <a href="#who-we-are">Who We Are</a>
+            <a href="#our-programs">Programs</a>
+            <a href="#healing">Healing & Next</a>
+            <a href="#get-involved">Get Involved</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <!-- Mobile Toggle Button -->
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay">
+        <ul class="mobile-nav-links">
+            <li><a href="#who-we-are" class="mobile-nav-link">Who We Are</a></li>
+            <li><a href="#our-programs" class="mobile-nav-link">Programs</a></li>
+            <li><a href="#healing" class="mobile-nav-link">Healing & Next</a></li>
+            <li><a href="#get-involved" class="mobile-nav-link">Get Involved</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- FULL SCREEN HERO BACKGROUND IMAGE -->
+    <section id="top" class="hero-section"></section>
+
+    <!-- WHO WE ARE SECTION -->
+    <section id="who-we-are">
+        <div class="container">
+            <div class="section-header">
+                <h2>Who we are</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Rooted in lived experience</h3>
+                    <p>Peer2Peer is a Métis-led Indigenous society offering culturally grounded, trauma-informed, peer-led outreach and support for people facing homelessness, substance use, mental health challenges and poverty.</p>
+                </div>
+                <div class="card">
+                    <h3>More than basic outreach</h3>
+                    <p>We build trust through relationships, advocacy and practical support. We help folks navigate housing, identification, detox, treatment, recovery, stabilization and community resources.</p>
+                </div>
+                <div class="card">
+                    <h3>Cultural connection</h3>
+                    <p>We make room for Indigenous cultural practices, community connection, Elders and healing without judgment.</p>
+                </div>
+            </div>
+            <div class="banner">
+                Dignity. Respect. Choice.
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR PROGRAMS SECTION -->
+    <section id="our-programs">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our programs</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Mobile outreach</h3>
+                    <p>Food, drinks, clothing, hygiene supplies, harm reduction, check-ins and referrals across Greater Victoria.</p>
+                </div>
+                <div class="card">
+                    <h3>Overdose aftercare</h3>
+                    <p>Peer support, advocacy and connections to detox, treatment, healing lodges and other recovery pathways.</p>
+                </div>
+                <div class="card">
+                    <h3>HIV and hepatitis C outreach</h3>
+                    <p>Education, testing connections, peer support and help navigating care.</p>
+                </div>
+                <div class="card">
+                    <h3>Relocation support</h3>
+                    <p>Helping Indigenous people reconnect with family, home communities and supports across Canada.</p>
+                </div>
+                <div class="card">
+                    <h3>Mobile wound care</h3>
+                    <p>Nursing-led wound care and practical health support during outreach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEALING & WHAT IS NEXT SECTION -->
+    <section id="healing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Healing & what is next</h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Indigenous Women's Healing Circle</h3>
+                    <p>A peer-led space for connection, cultural care, healing and support for unhoused Indigenous women.</p>
+                </div>
+                <div class="card">
+                    <h3>Sacred Steps — in development</h3>
+                    <p>A planned Indigenous women's second-stage recovery and wellness home, grounded in culture, stability and long-term healing.</p>
+                </div>
+                <div class="card">
+                    <h3>Night outreach — launching November</h3>
+                    <p>A pilot offering evening essentials and overnight walking outreach, observation and connections to emergency support.</p>
+                </div>
+                <div class="card">
+                    <h3>Support that continues</h3>
+                    <p>Our work includes follow-up, advocacy and connections beyond a single outreach visit.</p>
+                </div>
+            </div>
+            <div class="banner">
+                Our connections matter.
+            </div>
+        </div>
+    </section>
+
+    <!-- GET INVOLVED SECTION -->
+    <section id="get-involved">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get involved</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Volunteer</h3>
+                    <p>Join our peer-led daytime or upcoming night outreach. Training is provided. Volunteers should be comfortable supporting people experiencing substance use, mental health challenges, trauma and poverty.</p>
+                </div>
+                <div class="card">
+                    <h3>Donate essentials</h3>
+                    <p>Warm socks, gloves, toques, hand warmers, seasonal clothing and hygiene supplies make a practical difference.</p>
+                </div>
+                <div class="card">
+                    <h3>Connect with us</h3>
+                    <p>Email us to ask about volunteering, donating or community partnerships.</p>
+                </div>
+            </div>
+            <div class="banner">
+                Compassion in action.<br>
+                <span style="font-size: 1.05rem; font-weight: normal; color: var(--text-light);">People first. Always.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PEER2PEER SECTION -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Peer2Peer</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <ul class="contact-list">
+                        <li>
+                            <strong>Peer2Peer Indigenous Society</strong>
+                            <span>Métis-led • Peer-run • Victoria, British Columbia</span>
+                        </li>
+                        <li>
+                            <strong>Daytime outreach</strong>
+                            <p>Pandora Avenue: Mondays and Wednesdays, 11 a.m. to 2 p.m. Our services and connections extend throughout Greater Victoria.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <ul class="contact-list">
+                        <li>
+                            <strong>Email</strong>
+                            <a href="mailto:peer2peerindigenouscoalition@gmail.com">peer2peerindigenouscoalition@gmail.com</a>
+                        </li>
+                        <li>
+                            <strong>Phone</strong>
+                            <a href="tel:2506675756">(250) 667-5756</a>
+                        </li>
+                        <li>
+                            <strong>Facebook</strong>
+                            <a href="https://www.facebook.com/p/Peer2Peer-Indigenous-Society-61552320014888/" target="_blank" rel="noopener noreferrer">Peer2Peer Indigenous Society</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <ul class="contact-list">
+                        <li>
+                            <strong>Support & Donations</strong>
+                            <span>E-Transfer / Donations:</span>
+                            <p style="margin-top: 0.35rem;"><a href="mailto:peer2peerindigenouscoalition@gmail.com">peer2peerindigenouscoalition@gmail.com</a></p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="banner">
+                We meet folks where they are.<br>
+                <span style="font-size: 1rem; font-weight: normal; color: var(--text-light);">Programs and schedules may change.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p class="footer-tagline">VICTORIA, BC</p>
+            <p>Dignity. Respect. Choice.</p>
+            <p class="footer-relations">All My Relations 🪶</p>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">&copy; Peer2Peer Indigenous Society. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR MOBILE MENU TOGGLE -->
+    <script>
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMenu() {
+            const isActive = mobileOverlay.classList.contains('active');
+            if (isActive) {
+                mobileOverlay.classList.remove('active');
+                mobileToggle.classList.remove('active');
+                document.body.style.overflow = '';
+            } else {
+                mobileOverlay.classList.add('active');
+                mobileToggle.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        mobileToggle.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileOverlay.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
